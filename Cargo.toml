@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [".", "derive"]
+
+[package]
+name = "llm-extract"
+version = "0.1.0"
+edition = "2021"
+authors = ["Yutaka Nishimura"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ynishi/llm-extract"
+description = "Extract structured data from LLM responses — fence strip, JSON repair, fuzzy repair, typed deserialization"
+keywords = ["llm", "json", "extract", "serde", "repair"]
+categories = ["parsing", "text-processing"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+fuzzy-parser = "0.1"
+jsonrepair = { version = "0.1", default-features = false, features = ["serde"] }
+llm-extract-derive = { version = "0.1", path = "derive" }
+
+[dev-dependencies]
+pretty_assertions = "1.4"

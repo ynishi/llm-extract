@@ -1,0 +1,19 @@
+[package]
+name = "llm-extract-derive"
+version = "0.1.0"
+edition = "2021"
+authors = ["Yutaka Nishimura"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ynishi/llm-extract"
+description = "Derive macro for llm-extract Extract trait"
+readme = "../README.md"
+keywords = ["llm", "json", "extract", "derive", "macro"]
+categories = ["parsing", "text-processing"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full", "extra-traits"] }
