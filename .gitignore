@@ -3,3 +3,5 @@ Cargo.lock
 /workspace
 .claude
 .mcp.json
+workspace
+.worktrees
