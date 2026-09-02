@@ -309,10 +309,9 @@ fn deserialize_with_repair<T: Extract>(value: Value, mode: &RepairMode) -> Resul
 
     // Apply repair based on schema
     let schema = T::repair_schema();
-    let options = FuzzyOptions {
-        min_similarity,
-        algorithm,
-    };
+    let options = FuzzyOptions::default()
+        .with_min_similarity(min_similarity)
+        .with_algorithm(algorithm);
 
     let (repaired_value, corrections) = apply_repair(value, &schema, &options);
     let repaired_str = repaired_value.to_string();
@@ -357,10 +356,9 @@ fn deserialize_with_repair_verbose<T: Extract>(
     };
 
     let schema = T::repair_schema();
-    let options = FuzzyOptions {
-        min_similarity,
-        algorithm,
-    };
+    let options = FuzzyOptions::default()
+        .with_min_similarity(min_similarity)
+        .with_algorithm(algorithm);
 
     let (repaired_value, corrections) = apply_repair(value, &schema, &options);
     let repaired_str = repaired_value.to_string();
@@ -388,8 +386,8 @@ fn apply_repair(
         SchemaKind::Struct(struct_schema) => {
             if let Value::Object(ref mut map) = value {
                 let field_names: Vec<&str> = struct_schema.fields.iter().map(|f| f.name).collect();
-                let new_corrections = repair_fields_with_list(map, &field_names, "", options);
-                corrections.extend(new_corrections);
+                let log = repair_fields_with_list(map, &field_names, "", options);
+                corrections.extend(log.corrections);
 
                 // Recursive repair for nested fields with child_schema
                 for field_def in struct_schema.fields.iter() {

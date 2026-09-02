@@ -17,7 +17,7 @@ categories = ["parsing", "text-processing"]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
-fuzzy-parser = "0.1"
+fuzzy-parser = "0.5"
 jsonrepair = { version = "0.1", default-features = false, features = ["serde"] }
 llm-extract-derive = { version = "0.1", path = "derive" }
 
